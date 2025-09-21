@@ -1,0 +1,58 @@
+# Python
+# ----------------------------------------------------------------
+
+# Virtual Environment
+# This will ignore the virtual environment directory you created named ".env".
+# Also includes other common names for good measure.
+/.env/
+/venv/
+/.venv/
+/env/
+
+# Bytecode and compiled files
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Distribution / packaging
+/build/
+/dist/
+*.egg-info/
+*.egg
+
+# Installer logs
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Testing artifacts
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Flask specific files
+# The instance folder often contains local configs or databases.
+/instance/
+
+
+# General
+# ----------------------------------------------------------------
+
+# Environment variable files
+# Ignores files like ".env" that contain local secrets or API keys.
+# It's important to distinguish this from your /.env/ directory.
+.env
+.env.*
+!.env.example
+
+# IDE and editor configuration files
+.idea/
+.vscode/
+*.sublime-*
+
+# OS-generated files
+.DS_Store
+Thumbs.db
+
+# Log files
+*.log
