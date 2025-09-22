@@ -8,6 +8,7 @@
 /venv/
 /.venv/
 /env/
+local.env
 
 # Bytecode and compiled files
 __pycache__/

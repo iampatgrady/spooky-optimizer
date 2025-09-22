@@ -4,7 +4,18 @@ FROM python:3.11-slim
 # Set the working directory in the container
 WORKDIR /app
 
+#
+# --- NEW SECTION ---
+# Install system dependencies required for building Python packages with C extensions.
+# 'build-essential' includes the 'gcc' compiler.
+# We update apt, install the tools, and then clean up to keep the image small.
+#
+RUN apt-get update && \
+    apt-get install -y build-essential && \
+    rm -rf /var/lib/apt/lists/*
+
 # Copy the requirements file and install the dependencies.
+# This pip install command will now succeed because 'gcc' is available.
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
@@ -12,7 +23,4 @@ RUN pip install --no-cache-dir -r requirements.txt
 COPY . .
 
 # Run the web service on container startup.
-# Gunicorn is a production-ready web server for Python.
-# 0.0.0.0 makes it accessible from outside the container.
-# The PORT environment variable is automatically set by Cloud Run.
 CMD exec gunicorn --bind 0.0.0.0:$PORT --workers 1 --threads 8 --timeout 0 main:app
