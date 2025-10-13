@@ -57,3 +57,16 @@ Thumbs.db
 
 # Log files
 *.log
+
+
+# .gitignore
+
+# Python
+.env/
+__pycache__/
+
+# Local secrets
+local.env
+
+# Google Cloud Files
+.gcloudignore
